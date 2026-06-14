@@ -21,7 +21,8 @@ from pages import views
 
 urlpatterns = [
     path('admin/', admin.site.urls),
-    path('', views.f, name='login'),
-    path('register/', views.registration),
-    path('login/', views.user_login)
+    path('', views.home, name='home'),
+    path('register/', views.register, name='register'),
+    path('login/', views.login, name='login'),
+    path('user/', views.fridge, name='fridge')
 ]

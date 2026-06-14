@@ -4,35 +4,86 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Document</title>
+    <style>
+        #div1{
+            width: 155px;
+            height: 200px;
+        }
+        #div2{
+            width: 155px;
+        }
+        img{
+            width: 100%;
+            height: 100%;
+        }
+        #df{
+            display: flex;
+        }
+        #div3{
+         height: 300;
+        }
+    </style>
 </head>
 <body>
-    <div style="background-color: red; padding: 10px;">
-    <table style="background-color: white;">
-        <tr>
-            <th><img src="{{  }}"><br><div>{{  }}</div></th>
-            <th><img src="{{  }}"><br><div>{{  }}</div></th>
-            <th><img src="{{  }}"><br><div>{{  }}</div></th>
-            <th><img src="{{  }}"><br><div>{{  }}</div></th>
-        </tr>
-        <tr>
-            <th><img src="{{  }}"><br><div>{{  }}</div></th>
-            <th><img src="{{  }}"><br><div>{{  }}</div></th>
-            <th><img src="{{  }}"><br><div>{{  }}</div></th>
-            <th><img src="{{  }}"><br><div>{{  }}</div></th>
-        </tr>
-        <tr>
-            <th><img src="{{  }}"><br><div>{{  }}</div></th>
-            <th><img src="{{  }}"><br><div>{{  }}</div></th>
-            <th><img src="{{  }}"><br><div>{{  }}</div></th>
-            <th><img src="{{  }}"><br><div>{{  }}</div></th>
-        </tr>
-        <tr>
-            <th><img src="{{  }}"><br><div>{{  }}</div></th>
-            <th><img src="{{  }}"><br><div>{{  }}</div></th>
-            <th><img src="{{  }}"><br><div>{{  }}</div></th>
-            <th><img src="{{  }}"><br><div>{{  }}</div></th>
-        </tr>
-    </table>
+    <form method="post">
+    {% csrf_token %}
+    <input name="input1">
+    <input name="input2">
+    <input name="input3">
+    <button type="submit">Отправить</button>
+    </form>
+    <div style="background-color: red; padding: 50px;">
+    <div style="background-color: white; height: 100%; width: 100%;">
+        <div id="df">
+        {% for name in data1.0 %}
+        <div id="div3">
+        {% for object in Objects %}
+        {% if object.1 == name %}
+        <div id="div1"><img src = "{{ object.2 }}"></div>
+        {% endif %}
+        {% endfor %}
+        <div id="div2">{{ name }}</div>
+        </div>
+        {% endfor %}
+        </div>
+        <div id="df">
+        {% for name in data2.0 %}
+        <div id="div3">
+        {% for object in Objects %}
+        {% if object.1 == name %}
+        <div id="div1"><img src = "{{ object.2 }}"></div>
+        {% endif %}
+        {% endfor %}
+        <div id="div2">{{ name }}</div>
+        </div>
+        {% endfor %}
+        </div>
+        <div id="df">
+        {% for name in data3.0 %}
+        <div id="div3">
+        {% for object in Objects %}
+        {% if object.1 == name %}
+        <div id="div1"><img src = "{{ object.2 }}"></div>
+        {% endif %}
+        {% endfor %}
+        <div id="div2">{{ name }}</div>
+        </div>
+        {% endfor %}
+        </div>
+        <div id="df">
+        {% for name in data4.0 %}
+        <div id="div3">
+        {% for object in Objects %}
+        {% if object.1 == name %}
+        <div id="div1"><img src = "{{ object.2 }}"></div>
+        {% endif %}
+        {% endfor %}
+        <div id="div2">{{ name }}</div>
+        </div>
+        {% endfor %}
+        </div>
     </div>
+    </div>
+    
 </body>
 </html>
